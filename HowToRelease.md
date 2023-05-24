@@ -1,22 +1,13 @@
 # How To Release
-1. Create a branch:
-```
-git branch prep-x.y
-git checkout prep-x.y
-```
-2. Update `swn/_version.py` to set `word = ""`
-3. Update the date and change log notes for the release in `docs/source/changelog.rst`
-4. Commit: `git commit -m "Prepare version x.y"`, create PR, check status and logs
-5. Create tag:
-```
-git tag x.y
-git push origin --tags
-```
-6. Create release on GitHub using tag
+1. Update the date and change log notes for the release in `docs/source/changelog.rst`
+2. Update CITATION.cff, modify "version" and "date-released" items
+3. Create a commit with message, e.g., git commit -m "RLS: 0.4"
+4. Create a tag, e.g., `git tag 0.4`
+5. Do a `git push` and `git push --tags` and observe checks in GitHub
+6. Create release on GitHub using tag with title, e.g., "Version 0.4" and description from a copy/paste from changelog.rst
 7. Create package for PyPI with:
 ```
-rm -rf build
+rm -rf build *.egg-info
 python -m build
 python -m twine upload dist/*
 ```
-6. ... TODO ...
