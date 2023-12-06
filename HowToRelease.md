@@ -7,7 +7,9 @@
 6. Create release on GitHub using tag with title, e.g., "Version 0.4" and description from a copy/paste from changelog.rst
 7. Create package for PyPI with:
 ```
-rm -rf build *.egg-info
+pip install build twine
+rm -rf build dist *.egg-info
 python -m build
+python -m twine check --strict dist/*
 python -m twine upload dist/*
 ```
